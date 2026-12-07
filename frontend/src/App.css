@@ -1,0 +1,232 @@
+.field-control {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background-color: #fff;
+  padding: 0.55rem 0.7rem;
+  color: #334155;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.field-control:focus {
+  border-color: #68899b;
+  box-shadow: 0 0 0 3px rgb(196 218 232 / 55%);
+}
+
+.field-control::placeholder {
+  color: #94a3b8;
+}
+
+.map-frame {
+  width: 100%;
+  height: 360px;
+  background: #e5dfdd;
+}
+
+.interactive-map-frame {
+  height: 480px;
+}
+
+.map-location-panel {
+  display: flex;
+  min-height: 360px;
+  height: 480px;
+  flex-direction: column;
+  background: #fff;
+}
+
+.map-location-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.map-location-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border-bottom: 1px solid #f2efed;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.map-location-symbol,
+.map-legend-facility {
+  display: inline-flex;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 1px 5px rgb(15 23 42 / 25%);
+}
+
+.map-location-symbol-events,
+.map-legend-event {
+  background: #dc2626;
+}
+
+.map-location-symbol-bpbd,
+.map-legend-bpbd {
+  background: #7f1d1d;
+}
+
+.map-location-symbol-fire,
+.map-legend-fire {
+  background: #dc2626;
+}
+
+.map-location-symbol-hospital,
+.map-legend-hospital {
+  background: #15803d;
+}
+
+.map-location-symbol-health,
+.map-legend-health {
+  background: #0f766e;
+}
+
+.map-location-symbol-risk,
+.map-legend-risk {
+  border-color: #b45309;
+  background: rgb(245 158 11 / 35%);
+  color: #78350f;
+}
+
+.map-location-symbol-administration {
+  border-color: #587387;
+  background: #c4dae8;
+  color: #432f2e;
+}
+
+.map-legend-event {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid #7f1d1d;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px rgb(239 68 68 / 20%);
+}
+
+.map-legend-facility {
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: 0.68rem;
+}
+
+.map-legend-risk {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  border: 2px solid #b45309;
+  background: rgb(245 158 11 / 35%);
+}
+
+.map-legend-boundary {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0;
+  border-top: 2px solid;
+}
+
+.map-legend-district {
+  border-color: #432f2e;
+  border-top-width: 3px;
+}
+
+.map-legend-neighborhood {
+  border-color: #587387;
+  border-top-style: dashed;
+}
+
+.coordinate-picker-map {
+  height: 240px;
+  background: #e5dfdd;
+}
+
+.map-canvas {
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+}
+
+.facility-map-icon {
+  border: 0;
+  background: transparent;
+}
+
+.facility-map-icon span,
+.facility-legend {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: 0 1px 5px rgb(15 23 42 / 35%);
+}
+
+.map-tooltip-label {
+  border: 1px solid #e5dfdd;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #432f2e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgb(67 47 46 / 20%);
+}
+
+.facility-legend {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #587387;
+  font-size: 0.65rem;
+}
+
+.risk-legend {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  border: 2px solid #b45309;
+  background: rgb(245 158 11 / 30%);
+}
+
+@media (max-width: 640px) {
+  .map-frame {
+    height: 300px;
+  }
+
+  .interactive-map-frame {
+    height: 380px;
+  }
+
+  .map-location-panel {
+    height: 380px;
+  }
+
+  .coordinate-picker-map {
+    height: 220px;
+  }
+}
