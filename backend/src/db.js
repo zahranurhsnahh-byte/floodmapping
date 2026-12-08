@@ -1,3 +1,4 @@
+
 import mysql from 'mysql2/promise'
 
 export function createPool(config = process.env) {
@@ -7,6 +8,7 @@ export function createPool(config = process.env) {
     user: config.DB_USER || 'root',
     password: config.DB_PASSWORD || '',
     database: config.DB_NAME || 'floodmapping',
+    ssl: config.DB_SSL === 'true' ? { minVersion: 'TLSv1.2' } : undefined,
     waitForConnections: true,
     connectionLimit: 10,
     dateStrings: ['DATE'],

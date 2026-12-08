@@ -5,6 +5,20 @@ import { createCommandCenterRouters } from './commandCenterRoutes.js'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const schemaColumnsCache = new WeakMap()
+const REQUIRED_PUBLIC_TABLES = [
+  'admin_announcements',
+  'fasilitas_bencana',
+  'fasilitas_command_center',
+  'informasi_bencana',
+  'kejadian_banjir',
+  'kejadian_banjir_lokasi',
+  'kejadian_banjir_sumber',
+  'kejadian_command_center',
+  'wilayah',
+  'wilayah_geometri',
+  'wilayah_rawan_area',
+  'wilayah_rawan_banjir',
+]
 
 function validateDate(value, label) {
   if (!value) return null
@@ -182,8 +196,22 @@ export function createApp(pool, options = {}) {
 
   app.get('/api/health', async (req, res, next) => {
     try {
-      await pool.query('SELECT 1')
-      res.json({ status: 'ok' })
+      const placeholders = REQUIRED_PUBLIC_TABLES.map(() => '?').join(', ')
+      const [rows] = await pool.execute(`
+        SELECT TABLE_NAME
+        FROM information_schema.TABLES
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN (${placeholders})
+      `, REQUIRED_PUBLIC_TABLES)
+      const available = new Set(rows.map((row) => row.TABLE_NAME ?? row.table_name))
+      const missingTables = REQUIRED_PUBLIC_TABLES.filter((table) => !available.has(table))
+      if (missingTables.length) {
+        return res.status(503).json({
+          status: 'error',
+          database: 'floodmapping',
+          missing_tables: missingTables,
+        })
+      }
+      return res.json({ status: 'ok', database: 'floodmapping' })
     } catch (error) {
       next(error)
     }
@@ -689,7 +717,10 @@ export function createApp(pool, options = {}) {
       return res.status(error.status).json({ error: error.message })
     }
     console.error('Kesalahan API:', error)
-    return res.status(500).json({ error: 'Terjadi kesalahan saat mengakses data. Periksa koneksi database dan log backend.' })
+    const message = process.env.NODE_ENV === 'production'
+      ? 'Terjadi kesalahan saat mengakses data. Periksa koneksi database dan log backend.'
+      : error.message
+    return res.status(500).json({ error: message })
   })
 
   return app

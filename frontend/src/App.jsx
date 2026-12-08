@@ -27,9 +27,25 @@ const navigation = [
 ]
 
 async function api(path) {
-  const response = await fetch(`${API_BASE}${path}`)
-  const data = await response.json()
-  if (!response.ok) throw new Error(data.error || 'Gagal mengambil data dari server.')
+  let response
+  try {
+    response = await fetch(`${API_BASE}${path}`)
+  } catch (error) {
+    throw new Error(`Tidak dapat menghubungi backend di ${API_BASE}: ${error.message}`)
+  }
+  const contentType = response.headers.get('content-type') || ''
+  let data
+  try {
+    data = contentType.includes('application/json') ? await response.json() : null
+  } catch {
+    throw new Error(`Backend mengirim respons yang tidak dapat dibaca (HTTP ${response.status}).`)
+  }
+  if (!response.ok) {
+    throw new Error(data?.error || `Permintaan API gagal (HTTP ${response.status}).`)
+  }
+  if (data === null) {
+    throw new Error(`Backend mengirim respons non-JSON (HTTP ${response.status}).`)
+  }
   return data
 }
 

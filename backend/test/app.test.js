@@ -12,6 +12,9 @@ const queried = []
 const pool = {
   async query(sql, values = []) {
     queried.push(sql)
+    if (sql.includes('information_schema.TABLES')) {
+      return [values.map((TABLE_NAME) => ({ TABLE_NAME }))]
+    }
     if (sql.includes('information_schema.COLUMNS')) {
       const columns = {
         kejadian_banjir: ['deskripsi', 'ketepatan_lokasi', 'sumber_koordinat'],
@@ -84,6 +87,9 @@ const pool = {
   },
   async execute(sql, values = []) {
     executed.push({ sql, values })
+    if (sql.includes('information_schema.TABLES')) {
+      return [values.map((TABLE_NAME) => ({ TABLE_NAME }))]
+    }
     if (sql.includes('FROM admin_users')) {
       return [[String(values[0]).toLowerCase() === adminUser.username.toLowerCase() ? adminUser : null].filter(Boolean)]
     }
@@ -164,6 +170,26 @@ test('dashboard merangkum angka dari database sebagai bilangan', async () => {
   assert.deepEqual(await response.json(), {
     kejadian: 4, kecamatan: 7, kelurahan: 42, fasilitas: 4, wilayah_rawan: 25,
     sumber_diperiksa_pada: '2026-12-03', data_diperbarui_pada: '2026-12-03 20:00:00',
+  })
+
+  test('health memeriksa tabel inti dan mendeteksi database yang salah', async () => {
+    const healthy = await fetch(`${baseUrl}/api/health`)
+    assert.equal(healthy.status, 200)
+    assert.deepEqual(await healthy.json(), { status: 'ok', database: 'floodmapping' })
+
+    const missingTableServer = createApp({
+      async execute() { return [[]] },
+    }).listen(0)
+    await new Promise((resolve) => missingTableServer.once('listening', resolve))
+    try {
+      const response = await fetch(`http://127.0.0.1:${missingTableServer.address().port}/api/health`)
+      const result = await response.json()
+      assert.equal(response.status, 503)
+      assert.equal(result.status, 'error')
+      assert.ok(result.missing_tables.includes('wilayah'))
+    } finally {
+      await new Promise((resolve, reject) => missingTableServer.close((error) => error ? reject(error) : resolve()))
+    }
   })
 })
 

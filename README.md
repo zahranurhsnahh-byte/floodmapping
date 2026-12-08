@@ -81,6 +81,7 @@ Pada tab admin **Batas GeoJSON**, administrator dapat mengimpor `FeatureCollecti
 ## Menjalankan aplikasi
 
 MySQL/MariaDB harus aktif. Jalankan aplikasi di **dua terminal terpisah**.
+Untuk pengembangan XAMPP lokal, `backend/.env` perlu menunjuk ke `127.0.0.1:3306`, database `floodmapping`, dan kredensial MySQL lokal. Gunakan `DB_SSL=false` untuk MariaDB lokal; aktifkan `DB_SSL=true` hanya bila server database remote memang mewajibkan TLS. Frontend memakai `VITE_API_URL=http://localhost:3001/api` (nilai bawaan yang sama jika variabel tidak disetel).
 
 ### Terminal 1 — backend API
 
